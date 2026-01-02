@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Interview Coach</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <div class="logo">IC</div>
+      <div>
+        <div class="title">Interview Coach</div>
+        <div class="subtitle">Practice answers • Quick feedback • Mock interviews • Local save</div>
+      </div>
+    </div>
+
+    <div class="topActions">
+      <button class="btn primary" id="startMockBtn">Start Mock (6)</button>
+      <button class="btn" id="exportBtn">Export</button>
+      <button class="btn danger" id="clearBtn">Clear</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="panel card">
+      <div class="panelHead">
+        <div>
+          <div class="h2">Question Bank</div>
+          <div class="small" id="matchCount">—</div>
+        </div>
+        <div class="pill">Mode: <span class="mono" id="modeLabel">Practice</span> <span id="mockProgress"></span></div>
+      </div>
+
+      <div class="grid2">
+        <div>
+          <div class="label">Search</div>
+          <input class="input" id="searchInput" placeholder="e.g., useEffect, window function, URL shortener..." />
+        </div>
+        <div>
+          <div class="label">Category</div>
+          <select class="select" id="catSelect"></select>
+        </div>
+        <div>
+          <div class="label">Difficulty</div>
+          <select class="select" id="diffSelect"></select>
+        </div>
+        <div>
+          <div class="label">Time / question</div>
+          <select class="select" id="timeSelect">
+            <option value="120">02:00</option>
+            <option value="180" selected>03:00</option>
+            <option value="240">04:00</option>
+            <option value="300">05:00</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="hr"></div>
+
+      <div class="list" id="questionList"></div>
+    </section>
+
+    <section class="panel card">
+      <div class="coachHead">
+        <div>
+          <div class="h2" id="activePrompt">—</div>
+          <div class="small">
+            <span class="mono" id="activeMeta">—</span>
+            • Timer: <span class="mono" id="timer">00:00</span>
+          </div>
+        </div>
+        <div class="coachBtns">
+          <button class="btn good" id="startBtn">Start</button>
+          <button class="btn" id="pauseBtn">Pause</button>
+          <button class="btn primary" id="evaluateBtn">Evaluate</button>
+          <button class="btn" id="saveBtn">Save</button>
+          <button class="btn primary" id="nextBtn">Next</button>
+        </div>
+      </div>
+
+      <div class="hr"></div>
+
+      <div class="grid2">
+        <div>
+          <div class="label">Answer</div>
+          <textarea class="textarea" id="answerBox" placeholder="Behavioral: STAR. Technical: define → explain → example → tradeoffs."></textarea>
+          <div class="rowBtns">
+            <button class="btn" id="dictateBtn">🎙️ Dictate</button>
+            <button class="btn danger" id="stopDictateBtn">Stop</button>
+            <button class="btn" id="starBtn">Insert STAR</button>
+            <button class="btn" id="clearAnswerBtn">Clear</button>
+            <span class="pill">Shortcut: <span class="kbd">Ctrl/⌘</span> + <span class="kbd">Enter</span></span>
+          </div>
+        </div>
+
+        <div>
+          <div class="label">Instant Feedback</div>
+          <div class="badgeRow">
+            <span class="badge" id="scoreBadge">Score: —</span>
+            <span class="badge" id="wordsBadge">Words: —</span>
+            <span class="badge" id="fillersBadge">Fillers: —</span>
+            <span class="badge" id="weakBadge">Weak verbs: —</span>
+          </div>
+
+          <div class="hr"></div>
+
+          <div class="label">Coach Notes</div>
+          <div class="list" id="notesList"></div>
+
+          <div class="hr"></div>
+
+          <div class="label">Suggested Structure</div>
+          <div class="tip" id="structureTip">—</div>
+        </div>
+      </div>
+
+      <div class="hr"></div>
+
+      <div class="historyHead">
+        <div>
+          <div class="h2">History</div>
+          <div class="small">Last 30 saved sessions (stored locally)</div>
+        </div>
+        <button class="btn" id="exportSessionsBtn">Export Sessions</button>
+      </div>
+
+      <div class="list" id="historyList"></div>
+    </section>
+  </main>
+
+  <footer class="foot small">
+    Built as a static site. No backend. Your data stays in your browser (localStorage).
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
